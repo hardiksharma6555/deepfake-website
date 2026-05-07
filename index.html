@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VERIS — Forensic intelligence for synthetic media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+  html, body { background: #070B1A; color: #E8ECF4; font-family: 'Inter', system-ui, sans-serif; scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  ::selection { background: #00D9FF; color: #070B1A; }
+
+  /* Hero grid */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(124, 92, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 217, 255, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 75%);
+  }
+
+  /* Gradient border for cards */
+  .gborder { position: relative; }
+  .gborder::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: linear-gradient(135deg, rgba(0,217,255,0.45), rgba(124,92,255,0.25) 40%, rgba(31,39,66,0.6) 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+  .gborder-soft::before { background: linear-gradient(135deg, rgba(0,217,255,0.20), rgba(124,92,255,0.12) 40%, rgba(31,39,66,0.5) 70%); }
+
+  /* Shimmer */
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .shimmer::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(90deg, transparent, rgba(0,217,255,0.10), transparent);
+    animation: shimmer 3.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Marquee */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 38s linear infinite; }
+
+  /* Fade up */
+  .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease-out, transform .7s ease-out; }
+  .fade-up.in { opacity: 1; transform: none; }
+
+  /* Bar animation */
+  .bar-fill { transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+
+  /* Glow */
+  .glow-cyan { box-shadow: 0 0 0 1px rgba(0,217,255,.25), 0 8px 40px -8px rgba(0,217,255,.45); }
+  .text-glow-cyan { text-shadow: 0 0 24px rgba(0,217,255,.45); }
+
+  /* Pulse dot */
+  @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.6); } }
+  .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+
+  /* Heatmap shimmer */
+  @keyframes heatScan { 0% { transform: translateY(-100%); } 100% { transform: translateY(120%); } }
+  .heat-scan { animation: heatScan 3s ease-in-out infinite; }
+
+  /* Counter pulse */
+  @keyframes blink { 0%, 60%, 100% { opacity: 1; } 30% { opacity: .4; } }
+  .blink { animation: blink 2s ease-in-out infinite; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0A0E1F; }
+  ::-webkit-scrollbar-thumb { background: #1F2742; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2a335a; }
+
+  /* Tooltip */
+  .tip { position: relative; }
+  .tip:hover .tip-body { opacity: 1; transform: translate(-50%, -4px); }
+  .tip-body { opacity: 0; pointer-events: none; transition: all .18s ease; transform: translate(-50%, 4px); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="hero-visual.jsx"></script>
+<script type="text/babel" src="sections.jsx"></script>
+<script type="text/babel" src="sections2.jsx"></script>
+<script type="text/babel" src="agent-section.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
